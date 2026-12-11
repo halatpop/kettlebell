@@ -8,8 +8,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kettlebell">
 <meta name="theme-color" content="#0a0a0a">
-<title>Kettlebell Full Body — サーキットv5</title>
-<!-- 2026-11-16: サーキットv5対応。PRESET_V5（20枠）を追加し、初期選択をv5に変更。種目マスターにコサックスクワット（左/右）を追加。保存キーを kb_app_settings_v5 に変更し、開いてすぐv5構成になるようにした。v4ファイルは変更なし。 -->
+<title>Kettlebell Full Body — サーキットv9</title>
+<!-- 2026-11-26: サーキットv9対応。v8初回実施後のユーザー指示で後半の順番を組み替え（プルオーバー→アームカール→コアスイープ→アップライトロウ）。PRESET_V9を追加し初期選択をv9に変更、保存キーは kb_app_settings_v9。 -->
+<!-- 2026-12-03: サーキットv11対応。v10初回実施後のユーザー指示でアームカールをヘリコプターの直後（4番目）へ移動。PRESET_V11を追加し初期選択をv11に変更、保存キーは kb_app_settings_v11。 -->
+<!-- 2026-12-01: サーキットv10対応。ユーザー提案でハローとロシアンスイングを入れ替え、プルオーバーをゴブレットスクワットの前へ移動。PRESET_V10を追加し初期選択をv10に変更、保存キーは kb_app_settings_v10。 -->
+<!-- 2026-11-22: サーキットv7対応。PRESET_V7（20枠）を追加し、初期選択をv7に変更。種目構成はv6のまま、同じ部位・近い部位が連続しないよう順番だけを組み替えた（ヘリコプターは負荷が高いため前半に配置）。保存キーを kb_app_settings_v7 に変更し、開いてすぐv7構成になるようにした。v6ファイルは変更なし。 -->
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -657,6 +660,8 @@ const ALL_EXERCISES = [
   { id:"clean_press_r",    name:"Clean & Press (R)",       jp:"クリーン＆プレス（右）",         muscle:"肩・胸・体幹",          tags:["押す","体幹安定"],       focus:"primary" },
   { id:"clean_press_l",    name:"Clean & Press (L)",       jp:"クリーン＆プレス（左）",         muscle:"肩・胸・体幹",          tags:["押す","体幹安定"],       focus:"" },
   { id:"goblet_squat",     name:"Goblet Squat",            jp:"ゴブレットスクワット",           muscle:"大腿四頭筋・臀部",      tags:["脚","体幹"],             focus:"primary" },
+  { id:"calf_raise",       name:"Calf Raise",              jp:"カーフレイズ",                   muscle:"腓腹筋・ヒラメ筋",      tags:["脚","足首"],             focus:"" },
+  { id:"core_sweep",       name:"Core Sweep",              jp:"コアスイープ",                   muscle:"体幹",                tags:["体幹"],               focus:"" },
   { id:"row_r",            name:"Bent-over Row (R)",       jp:"ベントオーバーロウ（右）",       muscle:"広背筋・菱形筋",        tags:["引く","姿勢改善"],       focus:"" },
   { id:"row_l",            name:"Bent-over Row (L)",       jp:"ベントオーバーロウ（左）",       muscle:"広背筋・菱形筋",        tags:["引く","姿勢改善"],       focus:"" },
   { id:"rdl",              name:"Romanian Deadlift",       jp:"ルーマニアンDL",                 muscle:"ハムストリングス・臀部", tags:["後面連鎖","脚持久力"],   focus:"primary" },
@@ -706,9 +711,21 @@ const PRESET_V4 = ["russian_swing","deadlift","helicopter_l","helicopter_r","spl
 // サーキット v5（2026-11-16 ユーザー決定：コサックスクワット左/右を16・17枠目に追加、ヒップスラストを最終20枠目に追加）
 // 順番は workspace/goals/kettlebell-training/files/kettlebell-circuit-v5-2026-11-16.md と同じ20枠
 const PRESET_V5 = ["deadlift","russian_swing","helicopter_l","helicopter_r","split_squat_l","split_squat_r","pullover","clean_press_l","clean_press_r","halo_l","halo_r","upright_row","arm_curl","row_l","row_r","cossack_squat_l","cossack_squat_r","suitcase_l","suitcase_r","hip_thrust"];
+// サーキット v6（2026-11-21 ユーザー決定：コサックスクワット左/右を削除し、ゴブレットスクワットとカーフレイズを16・17枠目に追加）
+// 順番は workspace/goals/kettlebell-training/files/kettlebell-circuit-v6-2026-11-21.md と同じ20枠
+const PRESET_V6 = ["deadlift","russian_swing","helicopter_l","helicopter_r","split_squat_l","split_squat_r","pullover","clean_press_l","clean_press_r","halo_l","halo_r","upright_row","arm_curl","row_l","row_r","goblet_squat","calf_raise","suitcase_l","suitcase_r","hip_thrust"];
+// サーキット v7（2026-11-22 ユーザー決定：種目はv6のまま、部位が連続しないよう順番を組み替え。ヘリコプターは高負荷のため前半）
+// 順番は workspace/goals/kettlebell-training/files/kettlebell-circuit-v7-2026-11-22.md と同じ20枠
+// サーキット v8（2026-11-24 ユーザー決定：v7の14枠目カーフレイズをコアスイープに差し替え）
+const PRESET_V8 = ["deadlift","helicopter_l","helicopter_r","split_squat_l","split_squat_r","clean_press_l","clean_press_r","russian_swing","halo_l","halo_r","goblet_squat","row_l","row_r","core_sweep","pullover","arm_curl","upright_row","suitcase_l","suitcase_r","hip_thrust"];
+// サーキット v9（2026-11-26 ユーザー決定：v8の後半を組み替え。コアスイープをアームカールとアップライトロウの間へ）
+const PRESET_V9 = ["deadlift","helicopter_l","helicopter_r","split_squat_l","split_squat_r","clean_press_l","clean_press_r","russian_swing","halo_l","halo_r","goblet_squat","row_l","row_r","pullover","arm_curl","core_sweep","upright_row","suitcase_l","suitcase_r","hip_thrust"];
+const PRESET_V10 = ["deadlift","helicopter_l","helicopter_r","split_squat_l","split_squat_r","clean_press_l","clean_press_r","halo_l","halo_r","russian_swing","pullover","goblet_squat","row_l","row_r","arm_curl","core_sweep","upright_row","suitcase_l","suitcase_r","hip_thrust"];
+const PRESET_V11 = ["deadlift","helicopter_l","helicopter_r","arm_curl","split_squat_l","split_squat_r","clean_press_l","clean_press_r","halo_l","halo_r","russian_swing","pullover","goblet_squat","row_l","row_r","core_sweep","upright_row","suitcase_l","suitcase_r","hip_thrust"];
+const PRESET_V7 = ["deadlift","helicopter_l","helicopter_r","split_squat_l","split_squat_r","clean_press_l","clean_press_r","russian_swing","halo_l","halo_r","goblet_squat","row_l","row_r","calf_raise","pullover","arm_curl","upright_row","suitcase_l","suitcase_r","hip_thrust"];
 
 // アクティブな種目（loadSettingsで初期化される）
-let activeExIds = [...PRESET_V5];
+let activeExIds = [...PRESET_V11];
 
 // 実際にトレーニングで使うEXERCISES（loadSettings後に上書き）
 let EXERCISES = [];
@@ -717,7 +734,7 @@ let WORK = 40, REST = 30, TOTAL_SETS = 3;
 const circumference = 2 * Math.PI * 90;
 
 // ── LOCAL STORAGE ──
-const LS_KEY = 'kb_app_settings_v5';
+const LS_KEY = 'kb_app_settings_v11';
 
 function saveSettings() {
   try {
@@ -1201,6 +1218,12 @@ function applyPreset(type) {
   else if (type === 'upper') ids = [...PRESET_UPPER];
   else if (type === 'v4')    ids = [...PRESET_V4];
   else if (type === 'v5')    ids = [...PRESET_V5];
+  else if (type === 'v6')    ids = [...PRESET_V6];
+  else if (type === 'v7')    ids = [...PRESET_V7];
+  else if (type === 'v8')    ids = [...PRESET_V8];
+  else if (type === 'v9')    ids = [...PRESET_V9];
+  else if (type === 'v10')   ids = [...PRESET_V10];
+  else if (type === 'v11')   ids = [...PRESET_V11];
   else ids = ALL_EXERCISES.map(e => e.id);
   tmpSelectedIds = ids;
   buildExSelectorList();
@@ -1213,11 +1236,23 @@ function updatePresetHighlight() {
   const isUpper = arraysEqual(tmpSelectedIds, PRESET_UPPER);
   const isV4    = arraysEqual(tmpSelectedIds, PRESET_V4);
   const isV5    = arraysEqual(tmpSelectedIds, PRESET_V5);
+  const isV6    = arraysEqual(tmpSelectedIds, PRESET_V6);
+  const isV7    = arraysEqual(tmpSelectedIds, PRESET_V7);
+  const isV8    = arraysEqual(tmpSelectedIds, PRESET_V8);
+  const isV9    = arraysEqual(tmpSelectedIds, PRESET_V9);
+  const isV10   = arraysEqual(tmpSelectedIds, PRESET_V10);
+  const isV11   = arraysEqual(tmpSelectedIds, PRESET_V11);
   const isAll   = tmpSelectedIds.length === ALL_EXERCISES.length;
   document.getElementById('presetFull').classList.toggle('active', isFull);
   document.getElementById('presetUpper').classList.toggle('active', isUpper);
   document.getElementById('presetV4').classList.toggle('active', isV4);
   document.getElementById('presetV5').classList.toggle('active', isV5);
+  document.getElementById('presetV6').classList.toggle('active', isV6);
+  document.getElementById('presetV7').classList.toggle('active', isV7);
+  document.getElementById('presetV8').classList.toggle('active', isV8);
+  document.getElementById('presetV9').classList.toggle('active', isV9);
+  document.getElementById('presetV10').classList.toggle('active', isV10);
+  document.getElementById('presetV11').classList.toggle('active', isV11);
   document.getElementById('presetAll').classList.toggle('active', isAll);
 }
 
@@ -1427,6 +1462,12 @@ function initDragSort() {
     <button class="btn-preset" id="presetUpper" onclick="applyPreset('upper')">上半身版</button>
     <button class="btn-preset" id="presetV4" onclick="applyPreset('v4')">サーキットv4</button>
     <button class="btn-preset" id="presetV5" onclick="applyPreset('v5')">サーキットv5</button>
+    <button class="btn-preset" id="presetV6" onclick="applyPreset('v6')">サーキットv6</button>
+    <button class="btn-preset" id="presetV7" onclick="applyPreset('v7')">サーキットv7</button>
+    <button class="btn-preset" id="presetV8" onclick="applyPreset('v8')">サーキットv8</button>
+    <button class="btn-preset" id="presetV9" onclick="applyPreset('v9')">サーキットv9</button>
+    <button class="btn-preset" id="presetV10" onclick="applyPreset('v10')">サーキットv10</button>
+    <button class="btn-preset" id="presetV11" onclick="applyPreset('v11')">サーキットv11</button>
     <button class="btn-preset" id="presetAll" onclick="applyPreset('all')">全種目</button>
   </div>
   <div class="ex-selector-count">選択中: <span id="selectedCount">0</span> 種目</div>
